@@ -1,0 +1,22 @@
+function bookAppointment() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+  let message = document.getElementById("message");
+
+  if (name === "" || email === "" || date === "" || time === "") {
+    message.style.color = "red";
+    message.innerText = "Please fill all fields!";
+    return;
+  }
+
+  message.style.color = "green";
+  message.innerText = `Appointment booked for ${name} on ${date} at ${time}`;
+  
+  // Clear fields
+  document.getElementById("name").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("date").value = "";
+  document.getElementById("time").value = "";
+}
